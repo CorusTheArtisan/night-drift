@@ -30,6 +30,7 @@ jobs:
           mkdir -p _site
           cp index.html .nojekyll _site/
           cp -r pulse _site/pulse
+          cp -r null _site/null
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
