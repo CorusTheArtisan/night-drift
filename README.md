@@ -6,7 +6,7 @@
 |---|---|
 | 首都高 Night Drift（漂移） | https://corustheartisan.github.io/night-drift/ |
 | SHUTOKO PULSE（节奏 × 首都高） | https://corustheartisan.github.io/night-drift/pulse/ |
-| NULL · 霓都（赛博动作 RPG · alpha 测试版） | https://corustheartisan.github.io/night-drift/null/ |
+| NULL · 霓都（赛博动作 RPG · 3D 垂直切片） | https://corustheartisan.github.io/night-drift/null/ |
 
 ## 首都高 Night Drift
 
@@ -22,16 +22,16 @@
 - 开始页面的「设置」里可以调音量、节拍延迟（带校准）、画质和特效，并有实时帧率指示。
 - 电脑用 ← → 或 A D，空格暂停。
 
-## NULL · 霓都（超级 alpha 测试版）
+## NULL · 霓都（3D 垂直切片）
 
-横屏赛博动作 RPG 的机制测试版，画面只用几何图形，用来验证战斗机制、数值、配装搭配和地图设计。
+横屏赛博动作 RPG。背后视角 3D、低分辨率像素渲染加霓虹泛光，雨夜。可以逛的据点第七街区，完整的中央高架区域和 Boss 机甲猎兽 · 雷牙；alpha 版的全部系统都保留。
 
-- 手机横屏：左半屏拖动移动；右下角是攻击（长按重击）、闪避、射击、强化技、大招。电脑：WASD 移动，J 攻击（按住重击），K 闪避，L 射击，U 强化技，I 大招，Esc 暂停。
-- 战斗：普攻连段、重击、完美闪避（子弹时间 + 反击）、弹反（金色攻击和子弹）、失衡处决、6 种属性异常。
-- 6 个流派（刃 / 雷 / 焰 / 霜 / 蚀 / 码）加隐藏流派 NULL，每个流派 3 个大招、3 个强化技、5 个星象；42 个碎片跨流派通用；38 条越权协议；7 个装备部位，白到金加异域，10 套套装、25 件异域；天赋树。
-- 城市地图 8 个区域，每个区域有主线、2 个委托和可重复刷的 Boss 副本，任务由分支路线组成。
-- 训练场（DPS 计）、图鉴（全部数值和公式）、开发者面板（无敌、全解锁、生成异域 / 套装）。存档在浏览器里，可以导出 / 导入存档码。
+- 手机横屏：左半屏拖动移动，右半屏拖动转镜头；右下角是攻击（按下出刀，按住松开 = 重击）、闪避（闪避中按攻击 = 冲刺斩）、射击、强化技、大招。敌人头上金色「弹」= 按攻击弹反，红色「!」= 只能闪。电脑：WASD 移动，J 攻击，K 闪避，L 射击，U 强化技，I 大招，Q / E 转镜头，F 互动，Esc 暂停。
+- 战斗手感：顿帧（普攻轻、末段 / 重击 / 弹反 / 处决逐级加重）、攻击自动贴近目标、受击击退、连击计数、刀光拖尾、安卓震动反馈。系统设置里可以调像素颗粒、震动、顿帧、自动镜头和镜头灵敏度。
+- 第七街区：委托板（城市地图）、储物间（装备）、流派道场、义体诊所（天赋）、越权终端、黑市、改装工坊、资料亭（图鉴）、训练场。
+- 6 个流派（刃 / 雷 / 焰 / 霜 / 蚀 / 码）加隐藏流派 NULL，每个流派 3 个大招、3 个强化技、5 个星象；42 个碎片；38 条越权协议；7 个装备部位，白到金加异域，10 套套装、25 件异域；天赋树。
+- 城市地图 8 个区域（各自的场景和光照），每个区域有主线、2 个委托和可重复刷的 Boss 副本，任务由分支路线组成。存档在浏览器里，可以导出 / 导入存档码；alpha 版的存档可以直接继续用。
 
 ## 说明
 
-每个游戏都是单个 `index.html`（Night Drift 和 PULSE 用 three.js r128 + Web Audio，NULL 用 Canvas 2D），不需要构建。PULSE 的歌在 `pulse/songs/`，NULL 在 `null/`。推送到 `main` 或 `claude/game-upload-deploy-77f8xg` 分支后，`.github/workflows/pages.yml` 会自动把所有游戏一起发布到 GitHub Pages。
+每个游戏都是单个 `index.html`（都用 three.js r128 + Web Audio），不需要构建。PULSE 的歌在 `pulse/songs/`，NULL 在 `null/`。推送到 `main` 或 `claude/game-upload-deploy-77f8xg` 分支后，`.github/workflows/pages.yml` 会自动把所有游戏一起发布到 GitHub Pages。
