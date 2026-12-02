@@ -550,7 +550,7 @@ const PROTOS = [
   {id:'p_skip', g:'系统', n:'跳过', d:'Boss 开场对白可以跳过；跳过时 Boss 只带 70% 生命开战。', cost:'Boss 会很生气。', skip:1},
   {id:'p_debug', g:'系统', n:'调试模式', d:'显示敌人的抗性、失衡值和下一招；攻击预警提前 0.2 秒。', cost:'大招伤害 -30%。', debug:1, mod:B => { B.s.ultD -= 0.3; B.f.warnEarly = (B.f.warnEarly || 0) + 0.2; }},
   {id:'p_loothack', g:'系统', n:'掉落表篡改', d:'异域掉率 ×3。', cost:'每掉落 1 件异域，召唤一个「回收者」精英，击败它才能拿走。', lootHack:1},
-  {id:'p_nameless', g:'系统', n:'无名', d:'所有已解锁流派的全部星象同时生效（效力 30%）。', cost:'无法使用强化技和大招。', nameless:0.3, x:['p_starmap']},
+  {id:'p_nameless', g:'系统', n:'无名', d:'所有已解锁流派的全部星象同时生效（效力 30%）。碎片照常装备，槽位由你选的星象决定。', cost:'无法使用强化技和大招。', nameless:0.3, x:['p_starmap']},
   {id:'p_expand', g:'系统', n:'越权扩容', d:'越权协议槽 +1。', cost:'最大生命 -30%，EN 获取 -20%。', protoSlot:1, mod:B => { B.s.hpP -= 0.3; B.s.en -= 0.2; }},
 ];
 const PROTO = {}; PROTOS.forEach(p => PROTO[p.id] = p);
@@ -861,7 +861,8 @@ function compile(run) {
   else asps = lo.asp.slice(0, aspSlotMax()).map(id => ({a:ALL_ASP[id], pot:1})).filter(x => x.a);
   if (b.p.heresy && lo.her && ALL_ASP[lo.her] && !asps.some(x => x.a.id === lo.her)) asps.push({a:ALL_ASP[lo.her], pot:b.p.heresy, her:1});
   // fragments
-  let fragSlots = (b.p.allAsp || b.p.nameless) ? 0 : asps.filter(x => !x.her).reduce((s, x) => s + x.a.slots, 0);
+  // fragment slots come from the aspects you slot in the loadout; under 无名 they still count even though every aspect is active
+  let fragSlots = b.p.allAsp ? 0 : b.p.nameless ? lo.asp.slice(0, aspSlotMax()).map(id => ALL_ASP[id]).filter(Boolean).reduce((s, a) => s + a.slots, 0) : asps.filter(x => !x.her).reduce((s, x) => s + x.a.slots, 0);
   fragSlots = Math.max(0, fragSlots + (b.p.fragSlots || 0));
   if (b.p.allAsp) fragSlots = 0;
   b.fragSlots = fragSlots;
@@ -3195,7 +3196,7 @@ function paneSchool(el) {
   const owned = FRAGS.filter(f => S.frags.includes(f.id));
   const groups = [null, ...ELS].map(g => ({g, fs:owned.filter(f => f.el === g)})).filter(x => x.fs.length);
   el.innerHTML = `<div class="panel"><div class="row">${tabs}<span class="sp"></span>${k === S.school ? '<span class="tag" style="background:var(--green);color:#002">出战中</span>' : `<button class="pri" id="setS">设为出战流派</button>`}</div>
-    <div style="margin-top:6px"><b style="color:${Sc.c}">${Sc.n}</b> <span class="mut">${Sc.tag}</span><div class="d mut">${Sc.pas}</div></div>${S.school === k && b.p.nameless ? '<div style="color:var(--red)">「无名」协议生效：大招和强化技不可用，所有星象 30% 同时生效。</div>' : ''}</div>
+    <div style="margin-top:6px"><b style="color:${Sc.c}">${Sc.n}</b> <span class="mut">${Sc.tag}</span><div class="d mut">${Sc.pas}</div></div>${S.school === k && b.p.nameless ? '<div style="color:var(--red)">「无名」协议生效：大招和强化技不可用，所有星象 30% 同时生效；碎片槽仍按下面选的星象计算。</div>' : ''}</div>
     <div class="panel"><h3>大招（选 1）</h3><div class="grid2">${cardSel(availUlt(k), lo.ult, 'u')}</div></div>
     <div class="panel"><h3>强化技（选 1）</h3><div class="grid2">${cardSel(availEx(k), lo.ex, 'x')}</div></div>
     <div class="panel"><h3>星象（${lo.asp.length}/${aMax}）${S.school === k ? ` · 当前效力 ×${potShow.toFixed(2)}` : ''}${b.p.allAsp && S.school === k ? ' · 「全星图」：全部星象 55% 生效' : ''}</h3><div class="grid2">${asps.map(a => `<button class="card${lo.asp.includes(a.id) ? ' on' : ''}" data-a="${a.id}"><div class="t">${a.n} <span class="mut">碎片槽 +${a.slots}${isNull ? ' · ' + SCHOOLS[a.school].n : ''}</span></div><div class="d">${a.d(1)}</div></button>`).join('')}</div>
